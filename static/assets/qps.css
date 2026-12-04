@@ -1,0 +1,304 @@
+/* Quality Plumbing Solutions: the site's own CSS on top of the kit (system.css is never edited).
+   Only what BRIEF.md asks for that the kit has no part for: the Services menu, the header Call button,
+   service cards with line icons, the trust strip, captioned photo grid, rates table, accordion, client slots. */
+
+:root { --t-body: 17px; }
+@media (min-width: 1024px) { :root { --t-body: 18px; } }
+body { font-size: var(--t-body); }
+
+/* phone numbers and prices: tabular figures, never broken across lines (BRIEF §7) */
+.tel { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* headlines take Archivo's condensed width (BRIEF §7: optional condensed weights for strong headlines) */
+h1, h2 { font-stretch: 85%; font-weight: 500; }
+
+
+
+/* ---------- hero ---------- */
+.hero__facts { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-size: var(--t-small); color: var(--muted); }
+.hero__facts li { display: inline-flex; align-items: center; gap: var(--s-2); }
+.hero__facts svg { color: var(--accent); }
+
+/* a page's first section when it has no photo hero: clear the fixed header */
+.page-head, main > section.section.page-head { padding-top: calc(var(--nav) + clamp(40px, 6vw, 88px)); }
+.page-head h1 { max-width: 18ch; }
+.page-head .lead { max-width: 56ch; }
+.lead { font-size: var(--t-lead); line-height: 1.5; }
+
+/* ---------- trust strip ---------- */
+.trust { padding-block: var(--s-6); }
+.trust__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(176px, 1fr)); gap: var(--s-5); align-items: center; }
+.trust__list > li { display: flex; align-items: flex-start; gap: var(--s-3); }
+.trust__list svg { flex: none; color: var(--accent); margin-top: 2px; }
+.trust__list strong { display: block; font-weight: 600; }
+a.trust__rating { color: inherit; text-decoration: none; }
+a.trust__rating:hover { text-decoration: underline; text-underline-offset: 3px; }
+a.trust__rating:hover strong { text-decoration: inherit; }
+.trust__list .stars svg { margin-top: 0; }
+.trust__list .stars { flex: none; display: inline-flex; gap: 1px; color: var(--accent); margin-top: 2px; }
+@media (max-width: 639px) { .trust__list { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); } }
+
+/* ---------- service cards: a line icon, title, one line, a link ---------- */
+.svc-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--card-gap, 24px); }
+.svc-grid > .svc { grid-column: span 2; }
+.svc-grid > .svc--wide { grid-column: span 3; }
+@media (max-width: 1023px) { .svc-grid > .svc, .svc-grid > .svc--wide { grid-column: span 3; } .svc-grid > .svc:first-child { grid-column: 1 / -1; } }
+@media (max-width: 639px) { .svc-grid { grid-template-columns: minmax(0, 1fr); } .svc-grid > .svc, .svc-grid > .svc--wide, .svc-grid > .svc:first-child { grid-column: auto; } }
+.svc { display: grid; align-content: start; gap: var(--s-3); padding: var(--s-6); border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.svc--big { min-height: 260px; align-content: space-between; }
+.svc__icon { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: var(--r-md); background: color-mix(in oklab, var(--accent) 10%, var(--bg)); color: var(--accent); }
+.svc h3 { font: 600 var(--t-card)/1.3 var(--font-text); }
+.svc p { color: var(--ink); max-width: 44ch; }
+.svc__more { font-weight: 600; color: var(--accent); }
+.svc__arrow { display: inline-block; transition: transform var(--dur) var(--ease); }
+.svc:hover .svc__arrow, .svc:focus-visible .svc__arrow { transform: translateX(3px); }
+.svc:hover { border-color: var(--line-strong); }
+
+/* ---------- why QPS pillars ---------- */
+.pillars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-6); counter-reset: pillar; }
+.pillars > li { display: grid; align-content: start; gap: var(--s-2); padding-top: var(--s-4); border-top: 2px solid var(--accent); }
+.pillars h3 { font: 600 var(--t-card)/1.3 var(--font-text); }
+.pillars p { color: var(--ink); font-size: 16px; line-height: 1.5; }
+@media (max-width: 1023px) { .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .pillars { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); } }
+
+/* ---------- captioned photo grid ---------- */
+.pgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
+.pgrid figure { display: grid; gap: var(--s-2); margin: 0; }
+.pgrid__frame { aspect-ratio: 4 / 3; }
+.pgrid figcaption { font-size: var(--t-small); font-weight: 500; }
+@media (max-width: 1023px) { .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .pgrid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- grouped service lists ---------- */
+.groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-7) var(--s-6); }
+.groups--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.groups h3 { font: 600 var(--t-card)/1.3 var(--font-text); padding-bottom: var(--s-3); margin-bottom: var(--s-3); border-bottom: 1px solid var(--line); }
+.ticks { display: grid; gap: var(--s-2); }
+.ticks li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--s-2); align-items: start; }
+.ticks svg { color: var(--accent); margin-top: 3px; }
+@media (max-width: 1023px) { .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .groups, .groups--2 { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); } }
+
+/* ---------- rates table ---------- */
+.rates { width: 100%; border-collapse: collapse; font-size: var(--t-body); }
+.rates thead th { text-align: left; font-size: var(--t-small); font-weight: 500; color: var(--muted); padding-bottom: var(--s-3); border-bottom: 1px solid var(--line-strong); }
+.rates thead th:last-child, .rates td { text-align: right; }
+.rates tbody th, .rates td { padding-block: var(--s-4); border-bottom: 1px solid var(--line); vertical-align: top; }
+.rates tbody th { text-align: left; font-weight: 600; }
+.rates tbody th span { display: block; font-weight: 400; font-size: var(--t-small); color: var(--muted); margin-top: 2px; }
+.rates td { font-size: var(--t-h3); font-weight: 600; padding-left: var(--s-4); }
+
+/* ---------- FAQ accordion (details/summary) ---------- */
+.qa { display: grid; }
+.qa details { border-bottom: 1px solid var(--line); }
+.qa details:first-child { border-top: 1px solid var(--line); }
+.qa summary {
+	display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 56px; padding-block: var(--s-4);
+	font: 600 var(--t-lead)/1.35 var(--font-text); cursor: pointer; list-style: none;
+}
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-sm); }
+.qa__chev { flex: none; width: 18px; height: 18px; transition: transform var(--dur) var(--ease); }
+.qa details[open] .qa__chev { transform: rotate(180deg); }
+.qa details p { padding-bottom: var(--s-5); max-width: 64ch; color: var(--ink); }
+
+/* ---------- contact lists and call-to-action block ---------- */
+.contact-list { display: grid; gap: var(--s-5); }
+.contact-list > li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--s-3); align-items: start; }
+.contact-list > li > svg { color: var(--accent); margin-top: 2px; }
+.contact-list > li > span { display: grid; gap: 2px; }
+.contact-list .muted { font-size: var(--t-small); }
+.contact-list a { font-weight: 600; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; overflow-wrap: anywhere; }
+.big-tel { font-size: clamp(28px, 3vw, 36px); line-height: 1.1; }
+
+/* ---------- the big emergency action ---------- */
+.sos { display: grid; gap: var(--s-4); padding: clamp(var(--s-6), 4vw, var(--s-8)); border-radius: var(--r-lg); background: var(--p-action); color: var(--p-action-ink); }
+.sos p { color: inherit; }
+.sos .btn { background: var(--p-action-ink); color: var(--p-action); border-color: transparent; }
+.sos__num { font: 600 clamp(36px, 6vw, 64px)/1 var(--font-display); font-stretch: 85%; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.sos .btn--xl { width: 100%; }
+.steps { display: grid; gap: var(--s-5); counter-reset: step; }
+.steps > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: var(--s-4); counter-increment: step; }
+.steps > li::before { content: counter(step); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--accent); color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+.steps h3 { font: 600 var(--t-card)/1.3 var(--font-text); }
+
+/* ---------- quote form panel ---------- */
+.quote__panel { background: var(--surface); padding: clamp(var(--s-5), 3vw, var(--s-7)); border-radius: var(--r-lg); }
+.ground-surface .quote__panel { background: var(--bg); }
+.form fieldset { grid-column: 1 / -1; border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
+.form legend { font-size: var(--t-small); font-weight: 500; margin-bottom: var(--s-2); width: 100%; }
+.form .choice { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; font-size: var(--t-body); font-weight: 400; }
+.form .choice input { width: 20px; height: 20px; accent-color: var(--accent); }
+.field input[type="file"] { height: auto; padding: var(--s-3); }
+.field__hint { font-weight: 400; color: var(--muted); }
+.form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form__fail { grid-column: 1 / -1; padding: var(--s-4); border-radius: var(--r-md); border: 2px solid var(--error, #b42318); font-weight: 500; }
+.sent { display: grid; gap: var(--s-4); padding: clamp(var(--s-6), 4vw, var(--s-8)); border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line-strong); }
+.map { width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: var(--r-lg); background: var(--surface); }
+
+/* ---------- client slots: dashed, easy to spot and grep before launch ---------- */
+.slot {
+	display: grid; place-items: center; padding: var(--s-5); border: 2px dashed color-mix(in oklab, var(--ink) 35%, transparent);
+	border-radius: var(--r-md); background: repeating-linear-gradient(-45deg, transparent 0 10px, color-mix(in oklab, var(--ink) 4%, transparent) 10px 20px);
+	color: var(--ink); text-align: center; min-height: 120px;
+}
+.slot p { max-width: 48ch; font-size: var(--t-small); }
+.slot--inline { min-height: 0; place-items: start; text-align: left; padding: var(--s-3) var(--s-4); }
+
+/* ---------- testimonials ---------- */
+.quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
+@media (max-width: 1023px) { .quotes { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- footer ---------- */
+.footer__nap { font-style: normal; line-height: 1.7; }
+.footer__nap a, .footer__col a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+.footer__col li { line-height: 1.6; }
+
+/* a photo frame with a set shape */
+.frame--43 { aspect-ratio: 4 / 3; }
+.frame--32 { aspect-ratio: 3 / 2; }
+.frame--tall { aspect-ratio: 3 / 4; }
+
+@media (prefers-reduced-motion: reduce) { .svc__arrow, .qa__chev { transition: none; } }
+
+/* ---------- where the brief's content outgrows the kit's one-screen sections ----------
+   long service lists, legal text and the footer take their own height (BRIEF §8 wins over house rule 3) */
+main > section.section, footer.closing { height: auto; min-height: 0; padding-block: clamp(64px, 8vw, 120px) calc(clamp(64px, 8vw, 120px) + var(--bar, 0px)); }
+main > section.section > .wrap { height: auto; }
+@media (max-width: 639px) { main > section.section, footer.closing { min-height: 0; } }
+@media (min-width: 640px) and (max-width: 1279px) { main > section.section, footer.closing { min-height: 0; } }
+main > section.section.page-head { padding-bottom: clamp(48px, 6vw, 88px); }
+.eyebrow-line { font-size: var(--t-small); font-weight: 600; color: var(--accent); }
+.prose { display: grid; gap: var(--s-4); max-width: 68ch; }
+.prose h2 { font-size: var(--t-h3); margin-top: var(--s-5); }
+.prose ul { display: grid; gap: var(--s-2); padding-left: 1.2em; list-style: disc; }
+.prose a { text-decoration: underline; text-underline-offset: 3px; }
+#quote { scroll-margin-top: calc(var(--nav) + 16px); }
+.quote__title { font-size: var(--t-h3); margin-bottom: var(--s-5); }
+.sent h2 { font-size: var(--t-h3); }
+/* columns that stack on a tablet or phone keep a clear gap between them */
+@media (max-width: 1023px) { main .grid.grid--top { row-gap: var(--s-8); } }
+/* focus stays visible on the green emergency box */
+.sos :focus-visible { outline: 3px solid var(--p-action-ink); outline-offset: 3px; }
+.sos .btn:focus-visible { outline-color: var(--p-action-ink); }
+main > section.section.page-head--tight { padding-top: calc(var(--nav) + 32px); }
+.quote__title { font: 600 var(--t-h3)/1.2 var(--font-display); font-stretch: 85%; }
+@media (max-width: 639px) { .contact-list a[href^="mailto:"] { font-size: 15px; letter-spacing: -0.01em; } }
+
+/* the client's plumber mark, left of the wordmark (user's request; overrides BRIEF §7 "avoid cartoon plumbers") */
+.nav__logo { gap: 10px; }
+.nav__logo img.nav__mark { height: 48px; width: auto; }
+.footer .nav__logo img.nav__mark { height: 56px; }
+@media (min-width: 1024px) and (max-width: 1279px) { .nav__logo img.nav__mark { height: 40px; } }
+@media (max-width: 639px) { .nav__logo { gap: 6px; } .nav__logo img.nav__mark { height: 34px; } }
+
+/* ---------- header: wordmark sizes, the Services menu, the Call button ---------- */
+.nav__logo img { height: 30px; width: auto; }
+.footer .nav__logo img { height: 34px; }
+@media (max-width: 639px) { .nav__logo img { height: 22px; } }
+button.nav__link { border: 0; background: none; font: inherit; font-size: 15px; font-weight: 500; color: var(--ink); cursor: pointer; }
+@media (min-width: 1024px) {
+	.nav__item.is-open > .nav__menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+	.nav__item.is-open > .nav__link .chev { transform: rotate(180deg); }
+}
+.nav__actions .btn svg { margin-right: 6px; flex: none; }
+/* Services is a disclosure: focus alone never opens it (Enter or a click does), so Escape can close it with the
+   focus back on the button; a closed panel's links are hidden, so Tab skips them */
+@media (min-width: 1024px) {
+	.nav__item[data-services]:focus-within:not(.is-open) > .nav__menu { opacity: 0; visibility: hidden; transform: translateY(-6px); transition-delay: 0s; }
+}
+
+/* ---------- the Services panel: the page's width, four photographs with the heading inside, top left ---------- */
+.menu-card__name { font-weight: 600; }
+@media (min-width: 1024px) {
+	.nav__menu {
+		left: max(var(--gut), (100% - var(--container)) / 2); right: max(var(--gut), (100% - var(--container)) / 2);
+		top: calc(100% + 8px); padding: var(--s-4); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg);
+	}
+	.nav__menu > .wrap { width: 100%; column-gap: var(--s-4); }
+	.menu-card .panel { position: relative; aspect-ratio: 4 / 5; min-height: 0; overflow: hidden; border-radius: var(--r-md); }
+	.menu-card .panel::before { display: none; }
+	.menu-card .panel img { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms var(--ease); }
+	.menu-card .panel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0) 45%); pointer-events: none; }
+	.menu-card:hover .panel img, .menu-card:focus-visible .panel img { transform: scale(1.03); }
+	.menu-card__title {
+		position: absolute; top: var(--s-4); left: var(--s-4); right: var(--s-4); z-index: 5; text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+		font: 600 22px/1.2 var(--font-display); font-stretch: 90%; color: #fff; letter-spacing: -0.01em;
+	}
+	.menu-card[aria-current="page"] .menu-card__title { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+	.menu-card__name, .menu-card__line { display: none; }
+}
+/* the centred bar: a mid-width laptop's logo fits its side column */
+@media (min-width: 1024px) and (max-width: 1279px) { .nav .nav__logo img:not(.nav__mark) { height: 24px; } }
+@media (prefers-reduced-motion: reduce) { .menu-card .panel img { transition: none; } .menu-card:hover .panel img { transform: none; } }
+
+/* ---------- Home hero: the kit's split hero; the Google rating under the buttons ---------- */
+/* the van photo: its crop moves with the frame's width so the van's logo stays whole and the sun stays in */
+.hero--home .hero__media { --ly-pos: 30% 60%; --ly-pos-phone: 30% 60%; }
+@media (min-width: 1024px) and (max-width: 1279px) { .hero--home .hero__media { --ly-pos: 16% 60%; } }
+@media (min-width: 1024px) { .hero--home .hero__text { align-self: center; } }
+.hero__rating { display: inline-flex; align-items: center; gap: var(--s-2); margin-top: var(--s-5); font-size: 15px; color: var(--ink); text-decoration: none; }
+.hero__rating .stars { display: inline-flex; gap: 2px; color: var(--accent); }
+.hero__rating strong { font-weight: 600; }
+.hero__rating:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+.hero__rating:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+
+/* ---------- Home hero, version 2 (/hero-v2): the van photo across the full width, the words right over a shade.
+   The kit lays nothing over a photograph; the user asked for an overlay, and a shade (not frosted glass or blur)
+   is the one that keeps the van untouched and white text measurably readable on this bright sky and dry grass. */
+@media (min-width: 1024px) {
+	/* the words start past the van's nose (57% across), five columns wide */
+	.hero--home2 .hero__text { width: min(470px, 38%); }
+	.hero--home2::before {
+		content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+		background:
+			linear-gradient(to bottom, rgb(0 0 0 / 0.36) 0, rgb(0 0 0 / 0.14) 96px, transparent 168px),
+			radial-gradient(ellipse 32% 64% at 80% 56%, rgb(0 0 0 / 0.54) 0%, rgb(0 0 0 / 0.48) 58%, rgb(0 0 0 / 0.22) 82%, transparent 100%);
+	}
+	.hero--home2 > .wrap { z-index: 2; }
+	.hero--home2 :is(h1, .hero__lead, .hero__rating) { text-shadow: 0 1px 2px rgb(0 0 0 / 0.35); }
+	.hero--home2 .btn--primary { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.35); }
+	.hero--home2 .btn--secondary { background: transparent; color: #fff; border: 1px solid rgb(255 255 255 / 0.85); }
+	.hero--home2 .btn--secondary:hover { background: rgb(255 255 255 / 0.14); }
+	.hero--home2 .hero__rating, .hero--home2 .hero__rating .stars { color: #fff; }
+}
+/* a tablet and a phone: the kit puts the photo in a band and the words under it on the ground. Here the band runs up
+   under the transparent bar, with the top shade behind the bar's words; the words below keep the page's ink. */
+@media (max-width: 1023px) {
+	/* the band is the photo's own shape, so its full width shows on every phone */
+	.hero--home2 { --photo: calc(100vw * 1196 / 1600 - var(--nav)); }
+	.hero--home2 > .hero__bg { top: 0; height: calc(var(--nav) + var(--photo)); }
+	.hero--home2::before {
+		content: ""; position: absolute; inset: 0 0 auto 0; height: calc(var(--nav) + var(--photo)); z-index: 1; pointer-events: none;
+		background: linear-gradient(to bottom, rgb(0 0 0 / 0.45) 0, rgb(0 0 0 / 0.15) calc(var(--nav) + 24px), transparent calc(var(--nav) + 72px));
+	}
+	.hero--home2 > .wrap { z-index: 2; }
+	.hero--photo.hero--home2[data-box="none"][data-tone="dark"] {
+		--ink: var(--p-ink); --muted: var(--p-muted); color: var(--p-ink);
+		--line: color-mix(in oklab, var(--p-ink) 11%, transparent); --line-strong: color-mix(in oklab, var(--p-ink) 20%, transparent);
+	}
+}
+
+/* the transparent bar: only while the hero is under it (is-top, set by qps-nav.js) and nothing of the bar is open */
+.nav--over { transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease; }
+.nav--over .nav__link { transition: color 240ms ease, background-color var(--dur) var(--ease); }
+/* the logo: 15% larger over the sky so it reads, scaled back to its usual size (from its left edge, so it stays on the
+   page line) when the bar turns solid. Transform only, a strong ease-out, interruptible either way. The Services
+   menu turns the bar solid but leaves the logo's size alone, so a pointer passing over it never makes the logo jump. */
+.nav--over .nav__logo { transform-origin: left center; transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1); }
+.nav--over.is-top:not(.is-open) .nav__logo { transform: scale(1.15); }
+/* the wordmarks stacked: the light one over the dark, crossfaded with the bar */
+.nav__words { position: relative; display: inline-flex; }
+.nav__words .nav__word { transition: opacity 240ms ease; }
+.nav__words .nav__word--light { position: absolute; inset: 0; opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .nav--over .nav__logo { transition: none; } }
+.nav--over.is-top:not(.is-open, :has(.nav__item[data-services]:is(.is-open, :hover))) {
+	background: transparent; border-bottom-color: transparent; color: #fff;
+	--ink: #fff; --muted: rgb(255 255 255 / 0.82); --line: rgb(255 255 255 / 0.3); --line-strong: rgb(255 255 255 / 0.65);
+}
+.nav--over.is-top:not(.is-open, :has(.nav__item[data-services]:is(.is-open, :hover))) .nav__link { text-shadow: 0 1px 2px rgb(0 0 0 / 0.35); }
+.nav--over.is-top:not(.is-open, :has(.nav__item[data-services]:is(.is-open, :hover))) .nav__word { opacity: 0; }
+.nav--over.is-top:not(.is-open, :has(.nav__item[data-services]:is(.is-open, :hover))) .nav__word--light { opacity: 1; }
+.nav--over.is-top:not(.is-open, :has(.nav__item[data-services]:is(.is-open, :hover))) .nav__actions .btn--primary { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.35); }
+.nav--over .nav__menu { --bg: var(--p-bg); --ink: var(--p-ink); --muted: var(--p-muted); --line: color-mix(in oklab, var(--p-ink) 11%, transparent); }

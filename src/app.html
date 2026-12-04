@@ -1,12 +1,47 @@
 <!doctype html>
-<html lang="en">
+<!-- type: service (a trade). Kit: static/assets, copied from the design-taste-frontend skill and never edited.
+     BRIEF.md governs where it differs from the kit's house rules (see the build report). -->
+<html lang="en-NZ" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="text-scale" content="scale" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="site-kind" content="other" />
+		<meta name="page-type" content="service" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&display=swap" rel="stylesheet" />
+		<link rel="stylesheet" href="/assets/system.css" />
+		<link rel="stylesheet" href="/assets/ui/cards.css" />
+		<link rel="stylesheet" href="/assets/motion/motion.css" />
+		<link rel="stylesheet" href="/assets/layout/layout.css" />
+		<link rel="stylesheet" href="/assets/qps.css" />
+		<!-- the client's own colours (start.mjs brand: the logo's deep green, the van's charcoal) and Archivo -->
+		<style>
+			:root {
+				--p-bg: #f5f4ef; --p-surface: #e9e8e1; --p-ink: #1e2220; --p-muted: #616461;
+				--p-accent: #0b5a2c; --p-accent-ink: #f5f4ef; --p-action: #0b5a2c; --p-action-ink: #f5f4ef;
+				--p-inv-bg: #1e2220; --p-inv-surface: #2a2e2c; --p-inv-ink: #f5f4ef; --p-inv-muted: #9b9d99;
+				--p-inv-accent: #f5f4ef; --p-inv-accent-ink: #1e2220; --p-inv-action: #f5f4ef; --p-inv-action-ink: #1e2220;
+				--font-display: "Archivo", system-ui, sans-serif;
+				--font-text: "Archivo", system-ui, sans-serif;
+				--display-weight: 400;
+				--display-tracking: -0.025em;
+				--display-tracking-xl: -0.035em;
+				--display-stretch: 110%;
+				--ly-scale: 0.9;
+			}
+		</style>
+		<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 		%sveltekit.head%
 	</head>
-	<body data-sveltekit-preload-data="hover">
-		<div style="display: contents">%sveltekit.body%</div>
+	<body>
+%sveltekit.body%
+		<script type="module" src="/assets/system.js"></script>
+		<script type="module" src="/assets/motion/motion.js"></script>
+		<script type="module" src="/assets/layout/layout.js"></script>
+		<script src="/assets/qps-track.js" defer></script>
+		<script src="/assets/qps-nav.js" defer></script>
+		<!-- privacy-friendly analytics (BRIEF §11): enable once the client has a Plausible account
+		<script defer data-domain="qualityplumbingsolutions.co.nz" src="https://plausible.io/js/script.js"></script> -->
 	</body>
 </html>
